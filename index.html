@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes" />
@@ -175,7 +175,158 @@
         max-width: 100% !important;
       }
     }
+
+    /* ===== Look (2026-12) =====
+       The app is a ready-built bundle that uses Tailwind class names, so the design lives here: the class names it
+       uses are pointed at one set of colours, once for light and once for dark. Nothing in the app's own code changes. */
+    :root{
+      color-scheme:light;
+      --bg:#f1f5f3;--card:#fff;--fill:#f3f7f5;--fill-2:#e4ebe7;--ink:#16201a;--ink-2:#46554c;--muted:#5b6a61;--line:#dde5e0;--line-2:#c2cec7;
+      --pri:#0c6b4b;--pri-2:#095a3e;--on-pri:#fff;
+      --emerald:#0f9468;--blue:#2c74d6;--violet:#7a57d8;--amber:#c47f0a;--red:#d43d48;--fuchsia:#b145bd;
+      --lift:0 1px 1px rgba(20,32,26,.04),0 14px 30px -22px rgba(20,32,26,.3);--ease:cubic-bezier(.22,1,.36,1);
+    }
+    html.dark:root{
+      color-scheme:dark;filter:none;background:var(--bg);
+      --bg:#0d1210;--card:#161d19;--fill:#1d2621;--fill-2:#2a352f;--ink:#edf4f0;--ink-2:#bccac2;--muted:#9cada3;--line:#28332d;--line-2:#405047;
+      --pri:#4fd19e;--pri-2:#77dfb7;--on-pri:#05241a;
+      --emerald:#3cc994;--blue:#6ea8ff;--violet:#a88cff;--amber:#edb04c;--red:#ff7a84;--fuchsia:#e08cea;
+      --lift:inset 0 1px 0 rgba(255,255,255,.04),0 14px 30px -22px #000;
+    }
+    html.dark body img,html.dark body iframe{filter:none}
+    html body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+    html body .bg-\[\#fcfbf8\],html body .bg-\[\#fcfbf8\]\/80{background-color:var(--bg)}
+    html body header{background-color:color-mix(in srgb,var(--bg) 84%,transparent)!important}
+    html body .fixed.opacity-\[0\.03\]{display:none}
+    html body .bg-white,html body .bg-white\/80{background-color:var(--card)}
+    html body .bg-white\/60{background-color:var(--fill)}
+    html body .bg-zinc-50,html body .bg-zinc-50\/50,html body .bg-zinc-50\/80{background-color:var(--fill)}
+    html body .bg-zinc-50\/60{background-color:transparent}
+    html body .bg-zinc-100,html body .bg-zinc-200,html body .bg-zinc-300{background-color:var(--fill-2)}
+    html body .bg-zinc-900,html body .bg-zinc-800{background-color:var(--pri);color:var(--on-pri)}
+    html body .bg-zinc-400{background-color:var(--muted)}
+    html body .bg-zinc-900\/20,html body .bg-zinc-900\/30{background-color:rgba(6,14,10,.52)}
+    html body .hover\:bg-black:hover{background-color:var(--pri-2)}
+    html body .hover\:bg-zinc-50:hover,html body .hover\:bg-zinc-50\/70:hover,html body .hover\:bg-zinc-100:hover{background-color:var(--fill)}
+    html body .text-zinc-900,html body .text-zinc-800{color:var(--ink)}
+    html body .text-zinc-700,html body .text-zinc-600{color:var(--ink-2)}
+    html body .text-zinc-500,html body .text-zinc-400{color:var(--muted)}
+    html body .hover\:text-zinc-700:hover{color:var(--ink)}
+    html body .placeholder\:text-zinc-400::placeholder{color:var(--muted);opacity:1}
+    html body .border-zinc-100,html body .border-zinc-200,html body .border-zinc-200\/60,html body .border-zinc-200\/70{border-color:var(--line)}
+    html body .border-zinc-900{border-color:var(--pri)}
+    html body .shadow-sm,html body [class*="shadow-[0_1px"],html body [class*="shadow-[0_2px"]{box-shadow:none}
+    html body [class*="4px_12px_rgba(0,0,0,0.03)"],html body [class*="8px_24px_rgba(0,0,0,0.04)"]{box-shadow:var(--lift)}
+    /* status colours: one recipe for every hue */
+    html body .bg-emerald-50{background-color:color-mix(in srgb,var(--emerald) 13%,var(--card))}html body .text-emerald-700,html body .text-emerald-800{color:color-mix(in srgb,var(--emerald) 58%,var(--ink))}html body .bg-emerald-500,html body .bg-emerald-600{background-color:var(--emerald)}
+    html body .bg-blue-50,html body .bg-blue-100{background-color:color-mix(in srgb,var(--blue) 13%,var(--card))}html body .text-blue-700,html body .text-blue-600{color:color-mix(in srgb,var(--blue) 62%,var(--ink))}html body .bg-blue-500,html body .bg-blue-600{background-color:var(--blue)}
+    html body .bg-violet-50,html body .bg-violet-100{background-color:color-mix(in srgb,var(--violet) 14%,var(--card))}html body .text-violet-700{color:color-mix(in srgb,var(--violet) 62%,var(--ink))}html body .bg-violet-500,html body .bg-violet-600{background-color:var(--violet)}
+    html body .bg-amber-50,html body .bg-amber-100{background-color:color-mix(in srgb,var(--amber) 15%,var(--card))}html body .text-amber-600,html body .text-amber-700,html body .text-amber-800{color:color-mix(in srgb,var(--amber) 55%,var(--ink))}html body .bg-amber-500,html body .bg-amber-600{background-color:var(--amber)}
+    html body .bg-amber-50\/40{background-color:color-mix(in srgb,var(--amber) 6%,var(--card))}
+    html body .bg-red-50{background-color:color-mix(in srgb,var(--red) 12%,var(--card))}html body .text-red-600,html body .text-red-700,html body .hover\:text-red-600:hover{color:color-mix(in srgb,var(--red) 68%,var(--ink))}html body .bg-red-500,html body .bg-red-600{background-color:var(--red)}
+    html body .hover\:bg-red-50:hover{background-color:color-mix(in srgb,var(--red) 12%,var(--card))}
+    html body .bg-fuchsia-50{background-color:color-mix(in srgb,var(--fuchsia) 13%,var(--card))}html body .text-fuchsia-700{color:color-mix(in srgb,var(--fuchsia) 60%,var(--ink))}html body .bg-fuchsia-600{background-color:var(--fuchsia)}
+    html body .rounded-full[class*=" border-emerald-2"],html body .rounded-full[class*=" border-blue-2"],html body .rounded-full[class*=" border-violet-2"],html body .rounded-full[class*=" border-amber-2"],html body .rounded-full[class*=" border-red-2"],html body .rounded-full[class*=" border-fuchsia-2"]{border-color:transparent}
+    html body [class*="border-emerald-200"]:not(.rounded-full),html body [class*="border-violet-200"]:not(.rounded-full){border-color:var(--line)}
+    html body .border-amber-200:not(.rounded-full),html body .border-red-200:not(.rounded-full){border-color:color-mix(in srgb,var(--amber) 34%,var(--card))}
+    html.dark body .text-emerald-300{color:inherit}
+    html.dark body .bg-emerald-600,html.dark body .bg-violet-600,html.dark body .bg-blue-600,html.dark body .bg-fuchsia-600{color:#0b120e}
+
+    /* type: nothing under 12px, no spaced-out capitals on Chinese labels */
+    html body .text-\[10px\]{font-size:12px}html body .text-\[11px\]{font-size:13px}html body .text-\[12px\]{font-size:14px}
+    html body .text-\[13px\]{font-size:15px}html body .text-\[13\.5px\]{font-size:15.5px}html body .text-\[17px\]{font-size:19px}
+    html body .uppercase{text-transform:none;letter-spacing:0}html body h1 .uppercase{display:none}
+    html body .tracking-tight{letter-spacing:-.005em}
+
+    /* controls */
+    html body button{transition:background-color .16s,border-color .16s,color .16s,transform .2s var(--ease)}
+    html body button:active{transform:scale(.97)}
+    html body button.h-7{height:36px}html body button.h-8{height:38px}html body button.w-7{width:36px}html body button.w-8{width:38px}
+    html body .h-9:not(div){height:42px}html body header button,html body main button{white-space:nowrap}
+    html body input,html body select,html body textarea{color:var(--ink)}
+    html body select{appearance:none;-webkit-appearance:none;padding-right:32px;background-repeat:no-repeat;background-position:right 12px center;background-size:12px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23738279' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E")}
+    html body :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:2px;box-shadow:none}
+    html body header button[title^="切換"]{font-size:0;color:var(--ink-2);background-color:var(--card);border-color:var(--line)}
+    html body header button[title^="切換"]::before{content:"";width:18px;height:18px;background:currentColor;
+      -webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;
+      --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.500Z'/%3E%3C/svg%3E")}
+    html.dark body header button[title^="切換"]::before{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.900l1.4 1.400M17.7 17.700l1.4 1.400M2 12h2M20 12h2M4.9 19.100l1.4-1.400M17.7 6.300l1.4-1.4'/%3E%3C/svg%3E")}
+    html body header .w-9.h-9{width:42px;height:42px;border-radius:12px;font-size:0;background:#1c1c20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M196 174v-22a32 32 0 0 1 32-32h56a32 32 0 0 1 32 32v22' fill='none' stroke='%23fff' stroke-width='28'/%3E%3Crect x='92' y='168' width='328' height='230' rx='44' fill='%23fff'/%3E%3Cpath d='M156 334l64-64 46 42 86-88' fill='none' stroke='%230E9F6E' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M296 218h62v62' fill='none' stroke='%230E9F6E' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover}
+
+    /* five figures in one strip instead of five boxes */
+    html body main .lg\:grid-cols-5{gap:0;padding:22px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--lift)}
+    html body main .lg\:grid-cols-5>div{padding:0 22px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--ink);overflow:visible}
+    html body main .lg\:grid-cols-5>div:first-child{border-left:0}
+    html body main .lg\:grid-cols-5 .justify-between>span,html body main .lg\:grid-cols-5 .blur-xl{display:none}
+    html body main .lg\:grid-cols-5 .w-8.h-8{border-radius:11px;background:color-mix(in srgb,var(--tone,var(--muted)) 15%,var(--card));color:color-mix(in srgb,var(--tone,var(--muted)) 72%,var(--ink))}
+    html body main .lg\:grid-cols-5 .w-8.h-8 svg{color:inherit}
+    html body main .lg\:grid-cols-5>div:nth-child(2){--tone:var(--violet)}html body main .lg\:grid-cols-5>div:nth-child(3){--tone:var(--emerald)}html body main .lg\:grid-cols-5>div:nth-child(4){--tone:var(--blue)}html body main .lg\:grid-cols-5>div:nth-child(5){--tone:var(--amber)}
+    html body .text-\[26px\]{font-size:32px;line-height:1.15}
+    html body main .lg\:grid-cols-5 .text-white\/70{color:var(--muted)}
+
+    /* list */
+    html body table .w-8.h-8.bg-zinc-900,html body main .shrink-0.rounded-full.bg-zinc-900{width:40px;height:40px;border-radius:12px;background:var(--fill-2);color:var(--ink-2)}
+    :root body thead th{font-weight:500;height:46px}
+    :root body tbody td{padding-top:15px;padding-bottom:15px}
+    html body .kanban-card{border-radius:16px}
+
+    .skeleton-overlay{background:var(--bg)}
+    .skeleton-box,.skeleton-circle,.skeleton-text{background:var(--fill-2)}
+
+    @media (max-width:1023px){
+      html body main .lg\:grid-cols-5{gap:20px 0}
+      html body main .lg\:grid-cols-5>div:nth-child(odd){border-left:0}
+    }
+    @media (max-width:639px){
+      html body header p{display:none}
+      html body header button.h-8{height:42px;min-width:42px}
+      html body main{padding-top:16px}
+      html body main>.mb-4 .text-\[12px\]{font-size:13px}html body main>.mb-4 button{height:40px;padding:0 12px}
+      html body main .lg\:grid-cols-5{padding:18px 0}
+      html body main .lg\:grid-cols-5>div{padding:0 18px}
+      html body .text-\[26px\]{font-size:28px}
+      html body .scrollbar-none{margin:0}
+      html body .scrollbar-none select{flex:1 1 0;min-width:0;width:0;padding-left:14px;padding-right:26px;height:44px;text-overflow:ellipsis}
+      html body main input.h-9{height:46px;font-size:16px}
+      html body main .flex.items-center.gap-2>.bg-zinc-100.rounded-full{flex:1}
+      html body main .flex.items-center.gap-2>.bg-zinc-100.rounded-full button{flex:1;justify-content:center;height:40px}
+      html body main .flex.items-center.gap-2>button.h-9{height:48px}
+      /* each job becomes one card: who and status, where and when, then the next step */
+      :root body main table{display:block;min-width:0}
+      :root body main thead{display:none}
+      :root body main tbody{display:block}
+      :root body main tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+      :root body main tbody tr:last-child{border-bottom:0}
+      :root body main tbody td{display:block;padding:0;max-width:none}
+      :root body main tbody td:nth-child(4){grid-area:1/2}:root body main tbody td:nth-child(1){grid-area:1/1}
+      :root body main tbody td:nth-child(2)>div{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+      :root body main tbody td:nth-child(3){text-align:right}:root body main tbody td:nth-child(3)>div:last-child{justify-content:flex-end}
+      :root body main tbody td:nth-child(6){grid-area:3/1}:root body main tbody td:nth-child(5){grid-area:3/2;text-align:right}
+      :root body main tbody td:nth-child(7){grid-area:4/1/5/3}
+      :root body main tbody td:nth-child(7)>div{gap:8px}
+      :root body main tbody td:nth-child(7) button{flex:1;height:42px;border-radius:12px}
+      :root body main tbody td[colspan]{grid-area:1/1/2/3}
+    }
+    @media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231C1C20'/%3E%3Cpath d='M196 174v-22a32 32 0 0 1 32-32h56a32 32 0 0 1 32 32v22' fill='none' stroke='%23fff' stroke-width='28'/%3E%3Crect x='92' y='168' width='328' height='230' rx='44' fill='%23fff'/%3E%3Cpath d='M156 334l64-64 46 42 86-88' fill='none' stroke='%230E9F6E' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M296 218h62v62' fill='none' stroke='%230E9F6E' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f1f5f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
+  <script>
+    /* The theme follows the system until the moon / sun button is used (or if dark was already chosen before). */
+    (function () {
+      try {
+        var KEY = 'jobtrack_dark_mode', CHOICE = 'jobtrack_theme_choice';
+        if (localStorage.getItem(KEY) === 'true' && !localStorage.getItem(CHOICE)) localStorage.setItem(CHOICE, 'manual');
+        if (localStorage.getItem(CHOICE) !== 'manual') localStorage.setItem(KEY, String(matchMedia('(prefers-color-scheme: dark)').matches));
+        document.documentElement.classList.toggle('dark', localStorage.getItem(KEY) === 'true');
+        document.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('header button[title^="切換"]')) localStorage.setItem(CHOICE, 'manual');
+        }, true);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <!-- 骨架屏 -->
